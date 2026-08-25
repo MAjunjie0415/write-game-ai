@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="给初学拼音和键盘的孩子玩的高铁打字旅行">
+  <meta name="color-scheme" content="light">
+  <title>打字旅行 · 绘本里的中国</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles/postcard-print.css">
+</head>
+<body data-view="welcome">
+  <div id="appShell">
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="打字旅行首页"><span class="brand-mark">旅</span><span>打字旅行</span></a>
+      <button id="soundToggle" class="quiet-button" type="button" aria-pressed="false">声音：关</button>
+    </header>
+
+    <main id="main">
+      <section class="welcome screen" data-screen="welcome" aria-labelledby="welcomeTitle">
+        <div class="welcome-copy">
+          <p class="eyebrow">亲子旅行预演 · 绘本车站</p>
+          <h1 id="welcomeTitle" tabindex="-1">一封写给未来的<br><em>旅行邀请函</em></h1>
+          <p class="lead">先选一张车票。每打对一个拼音字母，眼前的城市就会慢慢醒来。</p>
+          <ol class="how-to">
+            <li><span>1</span>看准下一座城市</li>
+            <li><span>2</span>用自己舒服的提示方式找键</li>
+            <li><span>3</span>收集这一趟旅行的城市印章</li>
+          </ol>
+          <p id="persistenceNotice" class="persistence-notice" role="status" hidden>这次旅程不会保存。</p>
+          <div class="record-row"><p id="bestRecord" class="record-note"></p><button id="welcomeClearButton" class="text-button" type="button">清除旅行记录</button></div>
+          <p id="welcomeRecordMessage" class="record-message" aria-live="polite"></p>
+        </div>
+        <div class="ticket-wrap">
+          <article class="ticket" aria-label="打字旅行儿童体验票">
+            <div class="ticket-main">
+              <div class="ticket-head"><span>CHINA RAILWAY</span><strong>G·TRIP</strong></div>
+              <div class="ticket-route">
+                <div><strong>北京南</strong><span>BEIJINGNAN</span></div>
+                <div class="ticket-arrow" aria-hidden="true">→</div>
+                <div><strong>上海虹桥</strong><span>SHANGHAIHONGQIAO</span></div>
+              </div>
+              <div class="ticket-meta"><span>旅客：小小旅行家</span><span>座位：键盘窗边座</span></div>
+              <div class="ticket-line" aria-hidden="true"></div>
+              <button id="startButton" class="primary-button" type="button">选择车票 <span aria-hidden="true">→</span></button>
+              <button id="chooseRouteButton" class="ticket-secondary" type="button" hidden>换一张车票</button>
+              <button id="changeGuideButton" class="ticket-secondary" type="button" hidden>更换提示方式</button>
+            </div>
+            <div class="ticket-stub"><span>儿童体验票</span><b>京</b><small>今日有效</small></div>
+          </article>
+          <p class="privacy">无需登录 · 不联网 · 记录只留在这台设备</p>
+        </div>
+      </section>
+
+      <section class="route-select screen" data-screen="routes" aria-labelledby="routesTitle" hidden>
+        <div class="calibration-heading"><p class="eyebrow">旅行册 · 选一张想去的车票</p><h1 id="routesTitle" tabindex="-1">今天想去哪里？</h1><p>每一张票，都是一趟不一样的拼音旅行。</p></div>
+        <div id="routeTickets" class="route-tickets" aria-label="可选择的旅行路线"></div>
+      </section>
+
+      <section class="route-detail screen" data-screen="route-detail" aria-labelledby="routeDetailTitle" hidden>
+        <div class="route-detail-card">
+          <p id="routeDetailEyebrow" class="eyebrow">旅行车票</p><h1 id="routeDetailTitle" tabindex="-1">北京到上海</h1>
+          <p id="routeDetailPromise" class="lead"></p><p id="routeDetailQuestion" class="route-question"></p>
+          <div id="routeDetailStops" class="route-detail-stops"></div>
+          <p id="routeDetailTime" class="route-detail-time"></p>
+          <div class="complete-actions"><button id="routeDetailStartButton" class="primary-button" type="button">选这张票 <span aria-hidden="true">→</span></button><button id="routeDetailBackButton" class="quiet-button" type="button">看看别的车票</button></div>
+        </div>
+      </section>
+
+      <section class="calibration screen" data-screen="calibration" aria-labelledby="calibrationTitle" hidden>
+        <div class="calibration-heading">
+          <p class="eyebrow">北京南站 · 选择窗边提示票</p>
+          <h1 id="calibrationTitle" tabindex="-1">哪种提示让你更舒服？</h1>
+          <p>两张票走同一条路线、收同样的印章。途中也可以打开或收起提示。</p>
+        </div>
+        <div class="guide-tickets" aria-label="选择提示方式">
+          <button class="guide-ticket" type="button" data-guide-mode="guided">
+            <span class="guide-ticket-mark" aria-hidden="true">找</span>
+            <span class="guide-ticket-copy"><strong>带我找键</strong><small>显示下一键、手指和亮起的键</small></span>
+            <span class="guide-ticket-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="guide-ticket" type="button" data-guide-mode="independent">
+            <span class="guide-ticket-mark" aria-hidden="true">我</span>
+            <span class="guide-ticket-copy"><strong>我想自己找</strong><small>先自己观察，需要时再展开提示</small></span>
+            <span class="guide-ticket-arrow" aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="game screen" data-screen="game" aria-labelledby="stationTitle" hidden>
+        <div class="game-head">
+          <div><p class="eyebrow">G·TRIP 旅行进行中</p><h1 id="stationTitle" tabindex="-1">下一站 · 天津</h1></div>
+          <div class="game-head-actions"><span id="discoveryToken" class="discovery-token" hidden></span><button id="pauseButton" class="quiet-button" type="button">暂停旅程</button></div>
+        </div>
+        <div id="railScene" class="rail-scene" aria-label="列车全程进度">
+          <div class="route-deck" aria-hidden="true">
+            <div class="route-track"></div>
+            <div id="journeyTrain" class="journey-train"><span></span><i></i><i></i></div>
+          </div>
+          <p id="journeyProgressStatus" class="visually-hidden" aria-live="polite">全程进度 0 / 33</p>
+          <div id="sceneViewport" class="scene-viewport"></div>
+          <p id="sceneStatus" class="visually-hidden" aria-live="polite"></p>
+          <div id="arrivalFlag" class="arrival-flag" aria-hidden="true"></div>
+          <div class="window-glint" aria-hidden="true"></div>
+          <div class="speed-lines" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="rail-line"><div id="routeProgress" class="rail-progress"></div></div>
+          <div id="train" class="train" aria-hidden="true"><span class="train-nose"></span><span class="train-window"></span><span class="train-window"></span></div>
+          <ol id="routeStops" class="route-stops"></ol>
+        </div>
+
+        <div class="game-grid">
+          <section class="typing-panel" aria-labelledby="typeTitle">
+            <div class="typing-label-row"><p id="typeTitle" class="panel-label">输入城市拼音</p><button id="hintToggle" class="hint-toggle" type="button" aria-expanded="false" hidden>需要提示</button></div>
+            <div id="pinyinTarget" class="pinyin" aria-label="当前拼音"></div>
+            <div class="typing-meta"><span id="charProgress">0 / 7 个字母</span><span id="overallText">全程 0 / 33</span></div>
+            <p id="feedback" class="feedback" aria-live="polite">出发！找到字母 T。</p>
+            <div id="guideHint" class="finger-callout">
+              <span id="nextKey" class="next-key">T</span>
+              <div><small>下一键</small><strong id="fingerName">左手食指</strong></div>
+            </div>
+            <aside id="parentStartCard" class="parent-start-card" aria-labelledby="parentStartTitle" hidden>
+              <button id="closeParentStartCard" class="card-close" type="button" aria-label="关闭家长启动卡">×</button>
+              <strong id="parentStartTitle">家长只帮忙准备</strong>
+              <ol><li>调好椅子，让肩膀放松</li><li>一起找到 F/J 的小凸点</li><li>先等孩子找，别替孩子按</li></ol>
+            </aside>
+          </section>
+          <section class="keyboard-panel" aria-labelledby="keyboardTitle">
+            <div class="keyboard-title"><div><p class="panel-label">指法助手</p><h2 id="keyboardTitle">跟着亮起的键</h2></div><span class="device-hint">实体键盘体验更好</span></div>
+            <div id="keyboard" class="keyboard" aria-label="屏幕 QWERTY 键盘"></div>
+            <div class="hands" aria-hidden="true"><span>左手</span><i></i><i></i><span>右手</span></div>
+            <p class="touch-hint">触屏设备可以直接点上面的字母键</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="choice screen moment-screen" data-screen="choice" aria-labelledby="choiceTitle" hidden>
+        <div class="moment-heading">
+          <p id="choiceEyebrow" class="eyebrow">到站 · 窗边发现</p>
+          <h1 id="choiceTitle" tabindex="-1">靠窗看一看，你先发现了什么？</h1>
+          <p>两张发现票都属于你的旅行，没有标准答案。</p>
+        </div>
+        <div class="moment-window choice-window">
+          <div id="choiceScene" class="moment-scene"></div>
+          <div id="choiceOptions" class="discovery-tickets" aria-label="选择到站发现"></div>
+        </div>
+        <p class="moment-note">请选择一张票继续；按 Escape 不会跳过这次发现。</p>
+      </section>
+
+      <section class="break screen moment-screen" data-screen="break" aria-labelledby="breakTitle" hidden>
+        <div class="break-window">
+          <div id="breakScene" class="moment-scene"></div>
+          <div class="break-copy">
+            <p id="breakEyebrow" class="eyebrow">到站 · 靠窗休息</p>
+            <h1 id="breakTitle" tabindex="-1">松开手指，看看窗外</h1>
+            <p id="breakPrompt">不用数时间，准备好了就继续。</p>
+            <button id="continueBreakButton" class="primary-button" type="button">继续旅行</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="complete screen" data-screen="complete" aria-labelledby="completeTitle" hidden>
+        <div class="arrival">
+          <p id="completeEyebrow" class="eyebrow">顺利抵达</p>
+          <h1 id="completeTitle" tabindex="-1">旅行作品<br><em>完成了</em></h1>
+          <p id="completeLead"></p>
+        </div>
+        <section id="postcardDiscovery" class="completion-discovery" aria-labelledby="postcardDiscoveryTitle">
+          <p id="postcardDiscoveryLabel" class="panel-label">本次窗边发现</p>
+          <h2 id="postcardDiscoveryTitle">我的窗边发现</h2>
+          <p id="postcardDiscoveryLine"></p>
+        </section>
+        <article id="postcardWork" class="postcard-work"></article>
+        <section class="passport-section"><p class="panel-label">城市印章 · 全部点亮</p><ul id="stamps" class="stamps"></ul></section>
+        <section class="atlas-section"><div class="section-heading"><div><p class="panel-label">旅途图鉴</p><h2>把城市故事带回家</h2></div><span id="atlasCount">共 5 站</span></div><div id="atlas" class="atlas"></div></section>
+        <details id="parentDetails" class="parent-details">
+          <summary>家长查看本次练习详情</summary>
+          <div class="result-strip" aria-label="本次练习详情">
+            <div><small>用时</small><strong id="finalTime">0分00秒</strong></div>
+            <div><small>正确</small><strong id="finalCorrect">33</strong></div>
+            <div><small>错误</small><strong id="finalErrors">0</strong></div>
+            <div><small>准确率</small><strong id="finalAccuracy">100%</strong></div>
+            <div><small>速度</small><strong id="finalSpeed">0 字符/分钟</strong></div>
+          </div>
+          <button id="clearButton" class="danger-button" type="button">清除本机旅行记录</button>
+        </details>
+        <div class="complete-actions"><button id="printPostcardButton" class="primary-button" type="button">打印明信片</button><button id="restartButton" class="quiet-button" type="button">再走一次</button><button id="homeButton" class="quiet-button" type="button">返回车站</button></div>
+        <p id="recordMessage" class="record-message" aria-live="polite"></p>
+      </section>
+    </main>
+    <noscript><p class="noscript">需要启用 JavaScript 才能开始这趟打字旅行。</p></noscript>
+  </div><!-- appShell -->
+
+  <div id="dialogRoot">
+    <div id="pauseOverlay" class="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pauseTitle" aria-describedby="pauseDescription" hidden>
+      <div class="pause-card"><span class="pause-icon" aria-hidden="true">Ⅱ</span><h2 id="pauseTitle">列车临时停靠</h2><p id="pauseDescription">计时已经暂停。准备好后，再继续向上海出发。</p><div class="pause-actions"><button id="resumeButton" class="primary-button" type="button">继续旅程</button><button id="stopHereButton" class="quiet-button" type="button">先停在这里</button></div></div>
+    </div>
+  </div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

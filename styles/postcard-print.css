@@ -1,0 +1,49 @@
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  body {
+    min-width: 0 !important;
+    background: #fff !important;
+  }
+
+  #appShell > :not(main),
+  main > :not([data-screen="complete"]),
+  [data-screen="complete"] > :not(#postcardWork),
+  #dialogRoot,
+  #printPostcardButton,
+  .complete-actions,
+  #parentDetails,
+  .record-message {
+    display: none !important;
+  }
+
+  #appShell,
+  main,
+  [data-screen="complete"],
+  #postcardWork {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #postcardWork {
+    min-height: 0 !important;
+    break-inside: avoid;
+    box-shadow: none !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .postcard-feature {
+    height: 105mm !important;
+  }
+
+  .postcard-stamps {
+    break-inside: avoid;
+  }
+}
