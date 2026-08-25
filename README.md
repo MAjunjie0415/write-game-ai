@@ -2,7 +2,9 @@
 
 一个零运行时依赖、可离线运行的儿童拼音键盘游戏。孩子从北京出发，依次输入天津、济南、南京、苏州和上海的无声调拼音；每个正确字母都会推动高铁沿全程路线前进一步。
 
-在线体验：[https://majunjie0415.github.io/write-game-ai/](https://majunjie0415.github.io/write-game-ai/)
+在线体验（Vercel）：[https://write-game-ai.vercel.app/](https://write-game-ai.vercel.app/)
+
+备用地址（GitHub Pages）：[https://majunjie0415.github.io/write-game-ai/](https://majunjie0415.github.io/write-game-ai/)
 
 游戏舞台“车窗里的中国”使用六城独立生成的原创 2D 水彩绘本场景呈现北京、天津、济南、南京、苏州和上海，并为桌面和移动端提供不同构图。同一目标城市先以灰蓝彩铅稿铺底，每个正确字母都会从左向右唤醒一部分水彩；珊瑚红手绘路线上的小高铁按全程 33 个正确字符连续前进；完成页图鉴复用同一套城市视觉。
 

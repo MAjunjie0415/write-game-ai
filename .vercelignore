@@ -1,0 +1,9 @@
+.git/
+.github/
+artifacts/
+dist/
+docs/
+tests/
+assets/scenes/originals/
+*.md
+SHA256SUMS.txt
